@@ -3127,7 +3127,11 @@ BattleScript_SuperWeatherAbilityActivates::
 	call BattleScript_AbilityPopUp
 	printfromtable gSwitchInAbilityStringIds
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_WeatherAbilityActivates
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	jumpifability BS_SCRIPTING, ABILITY_SAND_SPIT, BattleScript_SandSpitActivates
+	printstring STRINGID_STARTEDSNOW
+	goto BattleScript_WeatherAbilityActivatesContinue
 
 BattleScript_WeatherAbilityActivates::
 	pause B_WAIT_TIME_SHORT
@@ -3171,7 +3175,7 @@ BattleScript_SuperOrichalcumPulseActivates::
 	pause B_WAIT_TIME_SHORT
 	copybyte sSAVED_BATTLER, sBATTLER
 	call BattleScript_AbilityPopUp
-	printfromtable gAbilityWeatherChangeStringId
+	printstring STRINGID_SUNLIGHTGOTBRIGHT
 	waitstate
 	playanimation_var BS_BATTLER_0, sB_ANIM_ARG1
 	call BattleScript_ActivateWeatherAbilities
