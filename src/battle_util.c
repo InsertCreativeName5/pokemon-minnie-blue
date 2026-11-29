@@ -2041,6 +2041,12 @@ static bool32 TryChangeWeatherWithAbility(enum BattlerId battler, u32 battleWeat
             BattleScriptCall(BattleScript_OrichalcumPulseActivatesInSun);
             return TRUE;
         }
+        else if (ability == ABILITY_SUPER_ORICHALCUM_PULSE)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+            BattleScriptCall(BattleScript_SuperOrichalcumPulseActivatesInSun);
+            return TRUE;
+        }
         return FALSE;
     case WEATHER_FAILURE_OVERWORLD:
         BattleScriptCall(BattleScript_BlockedByOverworldWeather);
@@ -2051,6 +2057,16 @@ static bool32 TryChangeWeatherWithAbility(enum BattlerId battler, u32 battleWeat
     case WEATHER_FAILURE_SUCCESS:
         if (ability == ABILITY_ORICHALCUM_PULSE)
             BattleScriptCall(BattleScript_OrichalcumPulseActivates);
+        else if (ability == ABILITY_SUPER_ORICHALCUM_PULSE)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+            BattleScriptCall(BattleScript_SuperOrichalcumPulseActivates);
+        }
+        else if (ability == ABILITY_SUPER_SNOW_WARNING)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+            BattleScriptCall(BattleScript_SuperWeatherAbilityActivates);
+        }
         else
             BattleScriptCall(BattleScript_WeatherAbilityActivates);
         return TRUE;
@@ -2294,7 +2310,7 @@ bool32 CanTargetBlockPranksterMove(struct DamageContext *ctx, s32 movePriority)
     if (movePriority <= 0
      || !IsBattleMoveStatus(ctx->move)
      || !BlocksPrankster(ctx->move, ctx->battlerAtk, ctx->battlerDef, TRUE)
-     || (IsBattleMoveStatus(ctx->move) && (ctx->abilities[ctx->battlerDef] == ABILITY_MAGIC_BOUNCE || gProtectStructs[ctx->battlerDef].bounceMove)))
+     || (IsBattleMoveStatus(ctx->move) && (ctx->abilities[ctx->battlerDef] == ABILITY_MAGIC_BOUNCE || ctx->abilities[ctx->battlerDef] == ABILITY_SUPER_MAGIC_BOUNCE || gProtectStructs[ctx->battlerDef].bounceMove)))
         return FALSE;
 
     if (ctx->runScript)
@@ -3181,6 +3197,16 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_SUPER_ADAPTABILITY:
+        case ABILITY_SUPER_CONTRARY:
+        case ABILITY_SUPER_MAGIC_BOUNCE:
+            if (shouldAbilityTrigger)
+            {
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
         case ABILITY_SLOW_START:
             if (shouldAbilityTrigger)
             {
@@ -3352,12 +3378,28 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             break;
         case ABILITY_DROUGHT:
         case ABILITY_ORICHALCUM_PULSE:
+        case ABILITY_SUPER_ORICHALCUM_PULSE:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_SUN, gLastUsedAbility))
                 effect++;
             break;
         case ABILITY_SNOW_WARNING:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, GetConfig(B_SNOW_WARNING) >= GEN_9 ? BATTLE_WEATHER_SNOW : BATTLE_WEATHER_HAIL, gLastUsedAbility))
                 effect++;
+            break;
+        case ABILITY_SUPER_SNOW_WARNING:
+            if (shouldAbilityTrigger)
+            {
+                if(TryChangeWeatherWithAbility(battler, GetConfig(B_SNOW_WARNING) >= GEN_9 ? BATTLE_WEATHER_SNOW : BATTLE_WEATHER_HAIL, gLastUsedAbility))
+                {
+                    effect++;
+                }
+                else
+                {
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+                    BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                    effect++;
+                }
+            }
             break;
         case ABILITY_ELECTRIC_SURGE:
             if (!shouldAbilityTrigger)
@@ -3379,6 +3421,19 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             else if (TryChangeBattleTerrain(battler, B_TERRAIN_ELECTRIC))
             {
                 BattleScriptCall(BattleScript_HadronEngineActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_SUPER_HADRON_ENGINE:
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+            if (gFieldTimers.terrain == B_TERRAIN_ELECTRIC)
+            {
+                BattleScriptCall(BattleScript_SuperHadronEngineActivatesInTerrain);
+                effect++;
+            }
+            else if (TryChangeBattleTerrain(battler, B_TERRAIN_ELECTRIC))
+            {
+                BattleScriptCall(BattleScript_SuperHadronEngineActivates);
                 effect++;
             }
             break;
@@ -3535,6 +3590,16 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 gBattleMons[battler].volatiles.beadsOfRuin = TRUE;
                 PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPDEF);
                 BattleScriptCall(BattleScript_RuinAbilityActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_SUPER_BEADS_OF_RUIN:
+            if (shouldAbilityTrigger)
+            {
+                gBattleMons[battler].volatiles.beadsOfRuin = TRUE;
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+                PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPDEF);
+                BattleScriptCall(BattleScript_SuperRuinAbilityActivates);
                 effect++;
             }
             break;
@@ -7019,11 +7084,13 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         }
         break;
     case ABILITY_ORICHALCUM_PULSE:
+    case ABILITY_SUPER_ORICHALCUM_PULSE:
         if (ctx->weather & B_WEATHER_SUN && IsBattleMovePhysical(move)
          && ctx->holdEffects[ctx->battlerAtk] != HOLD_EFFECT_UTILITY_UMBRELLA)
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3333));
         break;
     case ABILITY_HADRON_ENGINE:
+    case ABILITY_SUPER_HADRON_ENGINE:
         if (gFieldTimers.terrain == B_TERRAIN_ELECTRIC && IsBattleMoveSpecial(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3333));
         break;
@@ -7258,7 +7325,7 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     if (usesDefStat && ctx->abilities[ctx->battlerDef] != ABILITY_SWORD_OF_RUIN && IsRuinStatusActive(VOLATILE_SWORD_OF_RUIN))
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.75));
 
-    if (!usesDefStat && ctx->abilities[ctx->battlerDef] != ABILITY_BEADS_OF_RUIN && IsRuinStatusActive(VOLATILE_BEADS_OF_RUIN))
+    if (!usesDefStat && ctx->abilities[ctx->battlerDef] != ABILITY_BEADS_OF_RUIN && ctx->abilities[ctx->battlerDef] != ABILITY_SUPER_BEADS_OF_RUIN && IsRuinStatusActive(VOLATILE_BEADS_OF_RUIN))
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.75));
 
     // target's hold effects
@@ -7347,7 +7414,8 @@ static inline uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx)
         if ((IS_BATTLER_OF_TYPE(ctx->battlerAtk, ctx->moveType) && ctx->move != MOVE_STRUGGLE)
          || (gBattleStruct->pledgeState == PLEDGE_COMBO_ATTACK && IS_BATTLER_OF_TYPE(GetPartnerBattler(ctx->battlerAtk), ctx->moveType)))
         {
-            return ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY ? UQ_4_12(2.0) : UQ_4_12(1.5);
+            return (ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY
+                   || ctx->abilities[ctx->battlerAtk] == ABILITY_SUPER_ADAPTABILITY)? UQ_4_12(2.0) : UQ_4_12(1.5);
         }
     }
 
@@ -10739,6 +10807,7 @@ void RemoveAbilityFlags(enum BattlerId battler)
         gBattleMons[battler].volatiles.swordOfRuin = FALSE;
         break;
     case ABILITY_BEADS_OF_RUIN:
+    case ABILITY_SUPER_BEADS_OF_RUIN:
         gBattleMons[battler].volatiles.beadsOfRuin = FALSE;
         break;
     default:
@@ -10760,6 +10829,7 @@ void RemoveRuinAbilityFlags(enum BattlerId battler)
         gBattleMons[battler].volatiles.swordOfRuin = FALSE;
         break;
     case ABILITY_BEADS_OF_RUIN:
+    case ABILITY_SUPER_BEADS_OF_RUIN:
         gBattleMons[battler].volatiles.beadsOfRuin = FALSE;
         break;
     default:
