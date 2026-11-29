@@ -2550,4 +2550,81 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Spicy Spray"),
         .description = COMPOUND_STRING("Burns the foe when damaged."),
     },
+    [ABILITY_SUPER_ADAPTABILITY] =
+    {
+        .name = _("SP Adaptability"),
+        .description = COMPOUND_STRING("More power. Powers up same-type moves."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+    [ABILITY_SUPER_ORICHALCUM_PULSE] =
+    {
+        .name = _("SP OrichalcPulse"),
+        .description = COMPOUND_STRING("More power. Summons sun and ups Atk."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+    [ABILITY_SUPER_HADRON_ENGINE] =
+    {
+        .name = _("SP Hadron Engine"),
+        .description = COMPOUND_STRING("More power. Electr. Surge & ups Sp. Atk."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+    [ABILITY_SUPER_CONTRARY] =
+    {
+        .name = _("SP Contrary"),
+        .description = COMPOUND_STRING("More power. Reverses stat changes."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+    [ABILITY_SUPER_BEADS_OF_RUIN] =
+    {
+        .name = _("SP Beads of Ruin"),
+        .description = COMPOUND_STRING("More power. Reduces others' Sp. Def."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+    [ABILITY_SUPER_MAGIC_BOUNCE] =
+    {
+        .name = _("SP Magic Bounce"),
+        .description = COMPOUND_STRING("More power. Reflects status moves."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+    [ABILITY_SUPER_SNOW_WARNING] =
+    {
+        .name = _("SP Snow Warning"),
+        .description = COMPOUND_STRING("More power. Summons snow in battle."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
 };
