@@ -665,7 +665,7 @@ static const u16 sFeraligatrFormSpeciesIdTable[] = {
 
 #if P_FAMILY_MAREEP
 static const u16 sFlaaffyFormSpeciesIdTable[] = {
-    SPECIES_FLAAFY,
+    SPECIES_FLAAFFY,
     SPECIES_SUPER_FLAAFFY,
     FORM_SPECIES_END,
 };

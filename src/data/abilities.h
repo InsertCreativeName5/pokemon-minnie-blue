@@ -2552,7 +2552,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     },
     [ABILITY_SUPER_ADAPTABILITY] =
     {
-        .name = _("Super Adaptability"),
+        .name = _("SP Adaptability"),
         .description = COMPOUND_STRING("More power. Powers up same-type moves."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
