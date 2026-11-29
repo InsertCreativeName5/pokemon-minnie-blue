@@ -14318,7 +14318,7 @@ const struct ItemInfo gItemsInfo[] =
         .effect = gItemEffect_RareCandy,
         .iconPic = gItemIcon_RareCandy,
         .iconPalette = gItemIconPalette_InfCandy,
-    }
+    },
 
     [ITEM_FAME_CHECKER] =
     {
