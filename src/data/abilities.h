@@ -2563,7 +2563,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     },
     [ABILITY_SUPER_ORICHALCUM_PULSE] =
     {
-        .name = _("SP Orichalcum Pulse"),
+        .name = _("SP OrichalcPulse"),
         .description = COMPOUND_STRING("More power. Summons sun and ups Atk."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
