@@ -2563,7 +2563,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     },
     [ABILITY_SUPER_ORICHALCUM_PULSE] =
     {
-        .name = _("Super Orichalcum Pulse"),
+        .name = _("SP Orichalcum Pulse"),
         .description = COMPOUND_STRING("More power. Summons sun and ups Atk."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
@@ -2574,7 +2574,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     },
     [ABILITY_SUPER_HADRON_ENGINE] =
     {
-        .name = _("Super Hadron Engine"),
+        .name = _("SP Hadron Engine"),
         .description = COMPOUND_STRING("More power. Electr. Surge & ups Sp. Atk."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
@@ -2585,7 +2585,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     },
     [ABILITY_SUPER_CONTRARY] =
     {
-        .name = _("Super Contrary"),
+        .name = _("SP Contrary"),
         .description = COMPOUND_STRING("More power. Reverses stat changes."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
@@ -2596,7 +2596,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     },
     [ABILITY_SUPER_BEADS_OF_RUIN] =
     {
-        .name = _("Super Beads of Ruin"),
+        .name = _("SP Beads of Ruin"),
         .description = COMPOUND_STRING("More power. Reduces others' Sp. Def."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
@@ -2607,7 +2607,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     },
     [ABILITY_SUPER_MAGIC_BOUNCE] =
     {
-        .name = _("Super Magic Bounce"),
+        .name = _("SP Magic Bounce"),
         .description = COMPOUND_STRING("More power. Reflects status moves."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
@@ -2618,7 +2618,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     },
     [ABILITY_SUPER_SNOW_WARNING] =
     {
-        .name = _("Super Snow Warning"),
+        .name = _("SP Snow Warning"),
         .description = COMPOUND_STRING("More power. Summons snow in battle."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
