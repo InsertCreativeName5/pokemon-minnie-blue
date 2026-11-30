@@ -14309,8 +14309,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Infinite Candy"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A special rare candy\n"
-            "that never runs out!"),
+            "A special\n"
+            "rare candy that\n"
+            "never runs out!"),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
