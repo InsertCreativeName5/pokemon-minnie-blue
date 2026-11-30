@@ -26,7 +26,7 @@
 
 #define B_TRAINER_SCALING_ENABLED           TRUE
 #define B_TRAINER_SCALING_DEFAULT_MODE      LEVEL_SCALING_TO_LEVEL_CAP
-#define B_TRAINER_SCALING_LEVEL_AUGMENT     -2       // Add/subtract levels from base (-127 to +127)
+#define B_TRAINER_SCALING_LEVEL_AUGMENT     -5       // Add/subtract levels from base (-127 to +127)
                                                      // Example: -2 makes trainers 2 levels lower
                                                      //          +5 makes trainers 5 levels higher
 #define B_TRAINER_SCALING_LEVEL_VARIATION_PCT 20    // Random level reduction as % of base (0 = none)
